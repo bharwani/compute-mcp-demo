@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "allbirds": {
+      "type": "http",
+      "url": "https://edge-mcp-gateway.edgecompute.app/mcp"
+    }
+  }
+}

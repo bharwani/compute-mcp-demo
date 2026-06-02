@@ -1,0 +1,37 @@
+# Build output
+bin/
+pkg/
+target/
+
+# Dependencies
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Playwright
+.playwright-mcp/
+
+# Rust artifacts
+**/*.rs.bk
+.cargo/
+
+# AI
+AGENTS.MD
+CLAUDE.md

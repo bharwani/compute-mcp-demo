@@ -1,0 +1,24 @@
+# This file describes a Fastly Compute package. To learn more visit:
+# https://www.fastly.com/documentation/reference/compute/fastly-toml
+
+authors = ["bharwani@gmail.com"]
+description = "Turn any Shopify store into an MCP server at the edge"
+language = "javascript"
+manifest_version = 3
+name = "edge-mcp-gateway"
+service_id = "c9JOIth7y1bwRErKX0j4l8"
+
+[local_server]
+
+  [local_server.config_stores]
+
+    [local_server.config_stores.mcp_config]
+      format = "inline-toml"
+
+      [local_server.config_stores.mcp_config.contents]
+        store_host = "www.allbirds.com"
+        store_name = "Allbirds"
+
+[scripts]
+  build = "npm run build"
+  post_init = "npm install"
