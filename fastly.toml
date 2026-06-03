@@ -10,6 +10,12 @@ service_id = "c9JOIth7y1bwRErKX0j4l8"
 
 [local_server]
 
+  [local_server.backends]
+
+    [local_server.backends.shopify_origin]
+      url = "https://www.allbirds.com"
+      override_host = "www.allbirds.com"
+
   [local_server.config_stores]
 
     [local_server.config_stores.mcp_config]
@@ -18,6 +24,18 @@ service_id = "c9JOIth7y1bwRErKX0j4l8"
       [local_server.config_stores.mcp_config.contents]
         store_host = "www.allbirds.com"
         store_name = "Allbirds"
+
+[setup]
+
+  [setup.backends]
+
+    [setup.backends.shopify_origin]
+      address = "www.allbirds.com"
+      port = 443
+      use_ssl = true
+      ssl_sni_hostname = "www.allbirds.com"
+      ssl_cert_hostname = "www.allbirds.com"
+      override_host = "www.allbirds.com"
 
 [scripts]
   build = "npm run build"

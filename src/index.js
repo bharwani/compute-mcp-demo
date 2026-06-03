@@ -1,30 +1,23 @@
 /// <reference types="@fastly/js-compute" />
 
 import { ConfigStore } from 'fastly:config-store';
-import { Backend } from 'fastly:backend';
 
 // Edge MCP Gateway — Fastly Compute (JavaScript / Service Worker)
 // Exposes any Shopify store as an MCP server.
 // Target store and display name are read from the 'mcp_config' Config Store at runtime.
+// The backend 'shopify_origin' is a static backend defined in fastly.toml — required because
+// Shopify's CDN runs on Fastly, and dynamic backends (new Backend()) cannot reach other
+// Fastly-hosted origins due to loopback restrictions (TLS close_notify).
 
 function shopifyConfig() {
   const store = new ConfigStore('mcp_config');
   const host = store.get('store_host') ?? 'www.allbirds.com';
   const storeName = store.get('store_name') ?? host;
-  const backend = new Backend({
-    name: `shopify_${host.replace(/[^a-zA-Z0-9]/g, '_')}`,
-    target: host,
-    useSSL: true,
-    hostOverride: host,
-    connectTimeout: 5000,
-    firstByteTimeout: 15000,
-    betweenBytesTimeout: 10000,
-  });
   return {
     storeHost: `https://${host}`,
     storeName,
     fetchOpts: {
-      backend,
+      backend: 'shopify_origin',
       headers: {
         'User-Agent': 'Mozilla/5.0 (compatible; MCP-Gateway/1.0)',
         Accept: 'application/json'
